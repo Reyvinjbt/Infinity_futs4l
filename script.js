@@ -11,8 +11,8 @@
     let diff = matchDate - now;
 
     if (diff <= 0){
-      if(pillText) pillText.textContent = '0 DÍAS 00:00:00 para la próxima temporada';
-      if(nextMatchText) nextMatchText.textContent = 'Próximo capítulo: Coming Soon';
+      if(pillText) pillText.textContent = 'TEMPORADA 2 · EN CURSO';
+      if(nextMatchText) nextMatchText.innerHTML = 'Próximo capítulo: <strong>Temporada 2</strong>';
       if(countPill) countPill.classList.remove('active');
       return;
     }

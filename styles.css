@@ -489,23 +489,118 @@ strong{font-weight:700}
   margin:0 0 16px;
   color:var(--white);
 }
-.resumen-achievements ul{
-  list-style:none;
-  margin:0; padding:0;
-  display:flex; flex-direction:column; gap:10px;
-}
-.resumen-achievements li{
+.resumen-achievements p{
   color:var(--muted);
-  position:relative;
-  padding-left:18px;
+  line-height:1.75;
+  margin:0 0 12px;
 }
-.resumen-achievements li::before{
-  content:"";
-  position:absolute;
-  left:0; top:9px;
-  width:6px; height:6px;
+.resumen-closing{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+}
+.resumen-closing span{
+  color:var(--accent);
+  font-weight:800;
+  text-align:center;
+}
+
+.season-two-wrap{
+  max-width:920px;
+  margin:0 auto;
+}
+.season-two-hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 0, rgba(245,194,66,0.16), transparent 38%),
+    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+  border:1px solid rgba(245,194,66,0.16);
+  border-radius:22px;
+  padding:38px 28px;
+  box-shadow:var(--card-shadow);
+}
+.season-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:16px;
+  padding:7px 12px;
+  border-radius:999px;
+  color:var(--win);
+  background:rgba(46,194,126,0.1);
+  border:1px solid rgba(46,194,126,0.18);
+  font-size:0.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.season-status-dot{
+  width:8px;
+  height:8px;
   border-radius:50%;
-  background:var(--accent);
+  background:var(--win);
+  box-shadow:0 0 12px rgba(46,194,126,0.8);
+}
+.season-two-hero h3{
+  margin:0 0 12px;
+  font-size:clamp(1.9rem, 4vw, 3.2rem);
+  font-family:"Oswald", sans-serif;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+}
+.season-two-hero p{
+  max-width:700px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.75;
+}
+.season-two-line{
+  margin-top:18px;
+  color:var(--accent);
+  font-weight:800;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.season-two-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:18px;
+  margin-top:18px;
+}
+.season-two-card{
+  min-height:210px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.012));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px 18px;
+  box-shadow:var(--card-shadow);
+}
+.season-two-icon{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  margin-bottom:14px;
+  border-radius:12px;
+  background:rgba(245,194,66,0.1);
+  border:1px solid rgba(245,194,66,0.14);
+  font-size:1.2rem;
+}
+.season-two-card h4{
+  margin:0 0 8px;
+  color:var(--white);
+  font-size:1.05rem;
+}
+.season-two-card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.65;
+  font-size:0.9rem;
 }
 
 .coming-soon-wrap{
@@ -766,6 +861,9 @@ strong{font-weight:700}
   .players-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .stats-cards{grid-template-columns:repeat(2, minmax(0,1fr))}
   .stats-panels{grid-template-columns:1fr}
+  .resumen-grid{grid-template-columns:1fr}
+  .season-two-grid{grid-template-columns:1fr}
+  .season-two-card{min-height:0}
 }
 @media (max-width: 560px){
   .topbar-inner{padding:0 18px}
@@ -774,6 +872,8 @@ strong{font-weight:700}
   .title{letter-spacing:0.06em}
   .cta-row{flex-direction:column; align-items:center}
   .primary-btn,.secondary-btn{width:min(240px, 78vw)}
+  .count-pill{max-width:calc(100vw - 36px)}
+  .pill-text{font-size:0.78rem}
   .players-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
   .stats-cards{grid-template-columns:1fr 1fr}
   .goal-item{grid-template-columns:64px 1fr 44px}
@@ -782,4 +882,7 @@ strong{font-weight:700}
   .match-item{flex-direction:column}
   .mi-icon{margin-left:2px}
   .section-title{letter-spacing:0.05em}
+  .resumen-closing{grid-template-columns:1fr}
+  .resumen-closing span{text-align:left}
+  .season-two-hero{padding:30px 18px}
 }
