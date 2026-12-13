@@ -1,4 +1,71 @@
 (function(){
+  const seasonOneSectionIds = [
+    'equipo',
+    'tecnico',
+    'partidos-vuelta-1',
+    'partidos-vuelta-2',
+    'cuartos',
+    'semis',
+    'resumen-temporada',
+    'estadisticas',
+    'goles',
+    'goles-playoffs',
+    'redes'
+  ];
+  const seasonSelector = document.getElementById('season-selector');
+
+  seasonOneSectionIds.forEach(id => {
+    const section = document.getElementById(id);
+    if(section) section.dataset.season = '1';
+  });
+
+  const seasonTwoSection = document.getElementById('temporada-2');
+  if(seasonTwoSection) seasonTwoSection.dataset.season = '2';
+
+  function updateSeason(season, shouldScroll){
+    document.querySelectorAll('section[id]').forEach(section => {
+      section.hidden = section.dataset.season !== season;
+    });
+
+    document.querySelectorAll('.main-nav .nav-link').forEach(link => {
+      const href = link.getAttribute('href');
+      if(!href || !href.startsWith('#')) return;
+
+      const target = document.querySelector(href);
+      const belongsToSeason = target && target.dataset.season === season;
+      link.hidden = href === '#temporada-2'
+        ? season !== '2'
+        : !belongsToSeason && href !== '#redes';
+
+      if(belongsToSeason || (href === '#redes' && season === '1')) {
+        link.removeAttribute('aria-hidden');
+      } else {
+        link.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    document.body.dataset.season = season;
+
+    if(shouldScroll){
+      const targetId = season === '1' ? 'equipo' : 'temporada-2';
+      const target = document.getElementById(targetId);
+      if(target){
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - 84,
+          behavior: 'smooth'
+        });
+      }
+    }
+  }
+
+  if(seasonSelector){
+    seasonSelector.addEventListener('change', () => {
+      updateSeason(seasonSelector.value, true);
+    });
+  }
+
+  updateSeason('1', false);
+
   const matchDate = new Date('2026-10-23T16:00:00');
   const pillText = document.getElementById('pill-text');
   const nextMatchText = document.querySelector('.next-match');
