@@ -314,6 +314,15 @@ strong{font-weight:700}
   color:var(--white);
   font-size:0.95rem;
 }
+.player-position{
+  display:block;
+  margin-top:3px;
+  color:var(--accent);
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
 
 .match-panel{
   max-width:880px;
@@ -540,6 +549,30 @@ strong{font-weight:700}
 .season-two-wrap{
   max-width:920px;
   margin:0 auto;
+}
+.season-two-roster,
+.season-two-staff{
+  margin-top:36px;
+}
+.season-two-roster .section-header,
+.season-two-staff .section-header{
+  margin-bottom:20px;
+}
+.season-two-roster .section-title,
+.season-two-staff .section-title{
+  font-size:clamp(1.8rem, 4vw, 2.8rem);
+}
+.season-two-roster .players-grid{
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:14px;
+}
+.season-two-staff-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:18px;
+}
+.season-two-staff-grid .season-two-card{
+  min-height:0;
 }
 .season-two-hero{
   position:relative;
@@ -893,6 +926,7 @@ strong{font-weight:700}
   .resumen-grid{grid-template-columns:1fr}
   .season-two-grid{grid-template-columns:1fr}
   .season-two-card{min-height:0}
+  .season-two-roster .players-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
 }
 @media (max-width: 560px){
   .topbar-inner{padding:0 18px}
@@ -914,4 +948,6 @@ strong{font-weight:700}
   .resumen-closing{grid-template-columns:1fr}
   .resumen-closing span{text-align:left}
   .season-two-hero{padding:30px 18px}
+  .season-two-roster .players-grid,
+  .season-two-staff-grid{grid-template-columns:1fr}
 }
